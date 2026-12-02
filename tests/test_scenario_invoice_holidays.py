@@ -25,7 +25,7 @@ class Test(unittest.TestCase):
 
     def test(self):
         today = datetime.date.today()
-        holiday_date = today + relativedelta(months=1, day=1)
+        holiday_date = datetime.date(today.year + 1, 1, 1)
         activate_modules(['account_payment_days', 'account_payment_holidays'])
 
         _ = create_company()
@@ -67,7 +67,7 @@ class Test(unittest.TestCase):
         invoice = Invoice()
         invoice.party = party
         invoice.payment_term = payment_term
-        invoice.payment_term_date = today.replace(day=1)
+        invoice.payment_term_date = holiday_date - relativedelta(months=1)
         invoice.invoice_date = today
         line = InvoiceLine()
         invoice.lines.append(line)
